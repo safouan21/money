@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid}
+    // Fields:
+    //   - displayName: string (optional)
+    //   - email: string (required, email format)
+    //   - photoURL: string (optional)
+    //   - lastLogin: timestamp (optional)
+    //   - role: string (required, enum: ['user', 'admin'])
+    //
+    // Collection: users/{uid}/backups
+    // Document ID: latest
+    // Fields:
+    //   - uid: string (required)
+    //   - data: string (required, JSON string)
+    //   - categories: string (required, JSON string)
+    //   - savingsGoals: string (required, JSON string)
+    //   - updatedAt: timestamp (required)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "sfnsafoin1@gmail.com" && request.auth.token.email_verified == true));
+    }
+    
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['email']) &&
+             data.email is string && isValidEmail(data.email) &&
+             (!('displayName' in data) || data.displayName is string || data.displayName == null) &&
+             (!('photoURL' in data) || data.photoURL is string || data.photoURL == null) &&
+             (!('role' in data) || data.role in ['user', 'admin']) &&
+             (!('lastLogin' in data) || data.lastLogin is timestamp);
+    }
+
+    function isValidBackup(data) {
+      return data.keys().hasAll(['uid', 'data', 'categories', 'savingsGoals']) &&
+             data.uid is string &&
+             data.data is string &&
+             data.categories is string &&
+             data.savingsGoals is string &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /_internal_/connectivity_test {
+      allow read: if true;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      
+      allow create: if isAuthenticated() && isOwner(userId) && isValidUser(request.resource.data) && 
+                      (request.resource.data.role == 'user' || isAdmin());
+      
+      allow update: if isAuthenticated() && isOwner(userId) && isValidUser(request.resource.data) && 
+                      (request.resource.data.role == resource.data.role || isAdmin());
+
+      match /backups/latest {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if isOwner(userId) && isValidBackup(request.resource.data);
+      }
+    }
+    
+    // Default deny
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

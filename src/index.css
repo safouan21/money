@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  @apply bg-slate-900 text-slate-100;
+}
+
+.dark .bg-white {
+  @apply bg-slate-800 border-slate-700;
+}
+
+.dark .bg-slate-50 {
+  @apply bg-slate-900;
+}
+
+.dark .text-slate-900 {
+  @apply text-slate-100;
+}
+
+.dark .text-slate-800 {
+  @apply text-slate-200;
+}
+
+.dark .text-slate-700 {
+  @apply text-slate-300;
+}
+
+.dark .text-slate-600 {
+  @apply text-slate-400;
+}
+
+.dark .text-slate-500 {
+  @apply text-slate-400;
+}
+
+.dark .border-slate-200 {
+  @apply border-slate-700;
+}
+
+.dark .border-slate-100 {
+  @apply border-slate-800;
+}
+
+.dark .bg-slate-100 {
+  @apply bg-slate-800;
+}
+
+.dark .bg-slate-200 {
+  @apply bg-slate-700;
+}
+
+.dark .hover\:bg-slate-100:hover {
+  @apply hover:bg-slate-700;
+}
+
+.dark .hover\:bg-slate-50:hover {
+  @apply hover:bg-slate-800;
+}
+
+.dark input, .dark select {
+  @apply bg-slate-800 border-slate-700 text-slate-100;
+}
+
+.dark .bg-gradient-to-r.from-indigo-50.to-white {
+  @apply from-slate-800 to-slate-900;
+}
+
+.dark .bg-indigo-50 {
+  @apply bg-indigo-900/30;
+}
+
+.dark .text-indigo-700, .dark .text-indigo-600 {
+  @apply text-indigo-400;
+}
+
+.dark .bg-amber-50 {
+  @apply bg-amber-900/30;
+}
+
+.dark .text-amber-800, .dark .text-amber-600 {
+  @apply text-amber-400;
+}
+
+.dark .bg-red-50, .dark .bg-rose-50 {
+  @apply bg-red-900/30;
+}
+
+.dark .text-red-800, .dark .text-red-600, .dark .text-rose-800, .dark .text-rose-600 {
+  @apply text-red-400;
+}
+
+.dark .border-red-100, .dark .border-rose-100 {
+  @apply border-red-900/50;
+}
+
+.dark .border-amber-100 {
+  @apply border-amber-900/50;
+}
+
+.dark .bg-emerald-50 {
+  @apply bg-emerald-900/30;
+}
+
+.dark .text-emerald-700, .dark .text-emerald-600 {
+  @apply text-emerald-400;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-700 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-300 dark:bg-slate-600;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Hide sidebar and mobile header */
+  .md\:sticky, .md\:hidden {
+    display: none !important;
+  }
+  
+  /* Hide all buttons */
+  button {
+    display: none !important;
+  }
+  
+  /* Make main content take full width */
+  .flex-1 {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* Remove shadows and borders for printing */
+  .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
+    box-shadow: none !important;
+  }
+  
+  .rounded-2xl, .rounded-xl, .rounded-lg {
+    border-radius: 0 !important;
+  }
+}
+

@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["email"]
+    },
+    "Backup": {
+      "title": "Backup",
+      "description": "Application data backup",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "data": { "type": "string", "description": "JSON string of AppData" },
+        "categories": { "type": "string", "description": "JSON string of CategoryConfig[]" },
+        "savingsGoals": { "type": "string", "description": "JSON string of SavingsGoal[]" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "data", "categories", "savingsGoals"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "/users/{uid}/backups/latest": {
+      "schema": "Backup",
+      "description": "Latest backup for the user"
+    }
+  }
+}
